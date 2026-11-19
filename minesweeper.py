@@ -9,7 +9,7 @@ KONTROL
   Player 1 : W A S D = gerak kursor | SPASI = buka kotak | F = pasang/lepas bendera
   Player 2 : Panah   = gerak kursor | . (titik) atau Enter = buka | / atau Shift kanan = bendera
   P = pause
-
+    lois babiterrf
 ATURAN
   - Kedua papan identik (seed sama), jadi adil.
   - Pemain pertama yang membuka SEMUA kotak aman menang.
