@@ -1,5 +1,5 @@
 class GameSettings:
-    """Menyimpan pengaturan ukuran papan dan jumlah ranjau."""
+    """Menyimpan ukuran papan dan jumlah ranjau."""
 
     def __init__(self, rows, cols, mines, label="Custom"):
         self.rows = rows
