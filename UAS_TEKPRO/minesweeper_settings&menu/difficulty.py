@@ -2,7 +2,7 @@ from game_settings import GameSettings
 
 
 class Difficulty:
-    """Pilihan tingkat kesulitan permainan."""
+    """Menyediakan pengaturan preset tingkat kesulitan."""
 
     EASY = GameSettings(9, 9, 10, "Easy")
     MEDIUM = GameSettings(16, 16, 40, "Medium")
@@ -11,8 +11,8 @@ class Difficulty:
     @classmethod
     def options(cls):
         return [
-            ("easy", "Easy (9x9, 10 ranjau)", cls.EASY),
-            ("medium", "Medium (16x16, 40 ranjau)", cls.MEDIUM),
-            ("hard", "Hard (16x30, 99 ranjau)", cls.HARD),
+            ("easy", "Easy", cls.EASY),
+            ("medium", "Medium", cls.MEDIUM),
+            ("hard", "Hard", cls.HARD),
             ("custom", "Custom", None)
         ]
