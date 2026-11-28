@@ -7,7 +7,7 @@ from menu_screen import MenuScreen
 def start_game(player1, player2, settings):
     messagebox.showinfo(
         "Pengaturan diterima",
-        f"{player1} vs {player2}\n{settings}"
+        f"{player1} vs {player2}\\n{settings}"
     )
 
 
