@@ -4,6 +4,8 @@ import setting
 
 class Cell:
     all=[]
+    on_reveal_callback = None
+
     def __init__(self,x,y, is_mine=False):
         self.is_mine = is_mine
         self.is_mine_cadidate=False
@@ -27,13 +29,21 @@ class Cell:
     def leftclick(self, event):
         #print(event)
         #print("i am left click")
+        if self.isopened or self.is_mine_cadidate:
+            if Cell.on_reveal_callback:
+                Cell.on_reveal_callback("ignored")
+            return
         if self.is_mine:
             self.showmine()
+            result = "mine"
         else:
             if self.surrounded_cell_mine_length ==0:
                 for cell_obj in self.surrounded_cell:
                     cell_obj.showcell()
             self.showcell()
+            result = "safe"
+        if Cell.on_reveal_callback:
+            Cell.on_reveal_callback(result)
 
         #cancel klick kiri dan kanan kalau sudah terbuka
         self.cell_btn_object.unbind("<Button-1>")
@@ -46,6 +56,7 @@ class Cell:
                 return cell 
 
     def showmine(self):
+        self.isopened=True
         self.cell_btn_object.configure(bg="red")
 
     @property#dipakai supaya fungsi bisa dipanggil seperti variabel biasa tanpa tanda kurung tetapi nilainya tetap dihitung otomatis saat di panggil
@@ -110,4 +121,3 @@ class Cell:
 
     def __repr__(self):#untuk bisa di baca oleh manusia awalnya dalam bentuk robot misal 000100101010
         return f"cell({self.x},{self.y})"
-    
