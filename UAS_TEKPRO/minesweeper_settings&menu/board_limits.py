@@ -1,5 +1,5 @@
 class BoardLimits:
-    """Batas ukuran papan yang diperbolehkan."""
+    """Menentukan batas ukuran papan dan jumlah ranjau."""
 
     MIN_ROWS = 5
     MAX_ROWS = 24
