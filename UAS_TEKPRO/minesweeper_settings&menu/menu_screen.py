@@ -1,12 +1,11 @@
 import tkinter as tk
-from tkinter import messagebox
 
 from input_validator import InputValidator
 from settings_form import SettingsForm
 
 
 class MenuScreen(tk.Frame):
-    """Menu utama: nama pemain, pengaturan, lalu mulai permainan."""
+    """Menu untuk mengisi nama pemain dan memilih pengaturan permainan."""
 
     def __init__(self, master, on_start, on_exit=None):
         super().__init__(master, padx=24, pady=20)
@@ -15,12 +14,16 @@ class MenuScreen(tk.Frame):
         self.on_exit = on_exit
 
         tk.Label(
-            self, text="MINESWEEPER VERSUS",
+            self,
+            text="MINESWEEPER VERSUS",
             font=("Arial", 20, "bold")
         ).pack(pady=(0, 14))
 
         name_frame = tk.LabelFrame(
-            self, text="Nama Pemain", padx=12, pady=10
+            self,
+            text="Nama Pemain",
+            padx=12,
+            pady=10
         )
         name_frame.pack(fill="x", pady=6)
 
@@ -43,13 +46,17 @@ class MenuScreen(tk.Frame):
         self.error_label.pack()
 
         tk.Button(
-            self, text="Mulai Game", width=20,
+            self,
+            text="Mulai Game",
+            width=20,
             command=self._start_game
         ).pack(pady=6)
 
         if on_exit is not None:
             tk.Button(
-                self, text="Keluar", width=20,
+                self,
+                text="Keluar",
+                width=20,
                 command=on_exit
             ).pack()
 
@@ -62,6 +69,7 @@ class MenuScreen(tk.Frame):
                 self.player2_entry.get(), "Player 2"
             )
             settings = self.settings_form.get_settings()
+
         except ValueError as error:
             self.error_label.config(text=str(error))
             return
