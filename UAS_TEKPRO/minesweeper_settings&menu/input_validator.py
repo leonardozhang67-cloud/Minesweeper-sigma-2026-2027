@@ -8,8 +8,10 @@ class InputValidator:
     @staticmethod
     def player_name(name, default_name):
         name = name.strip()
+
         if name == "":
             return default_name
+
         return name
 
     @staticmethod
