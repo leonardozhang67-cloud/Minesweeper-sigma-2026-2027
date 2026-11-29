@@ -2,8 +2,21 @@ from tkinter import Button
 import random
 import setting
 
+COLOR_CLOSED = "#4a90d9"      # cell belum dibuka
+COLOR_OPENED = "#e8e8e8"      # cell sudah dibuka
+COLOR_FLAG = "orange"
+COLOR_MINE = "red"
+
+#palet warna untuk buka 
+NUMBER_COLORS = {
+    1: "#1976d2", 2: "#388e3c", 3: "#d32f2f", 4: "#7b1fa2",
+    5: "#ff8f00", 6: "#00838f", 7: "#212121", 8: "#757575",
+}
+
 class Cell:
     all=[]
+    on_reveal_callback = None
+
     def __init__(self,x,y, is_mine=False):
         self.is_mine = is_mine
         self.is_mine_cadidate=False
@@ -19,6 +32,8 @@ class Cell:
             location,
             width=4,
             height=2,
+            bg= setting.color_closed,
+            font=("arial", 10, "bold")
         )#WARNING BTN 3 BISA JADI 2 BAHKAN 4 SESUAI MOUSE
         btn.bind("<Button-1>", self.leftclick)#untuk menentukan ini left click
         btn.bind("<Button-3>", self.rightclick)#untuk menentukan ini right click
@@ -27,13 +42,21 @@ class Cell:
     def leftclick(self, event):
         #print(event)
         #print("i am left click")
+        if self.isopened or self.is_mine_cadidate:
+            if Cell.on_reveal_callback:
+                Cell.on_reveal_callback("ignored")
+            return
         if self.is_mine:
             self.showmine()
+            result = "mine"
         else:
             if self.surrounded_cell_mine_length ==0:
                 for cell_obj in self.surrounded_cell:
                     cell_obj.showcell()
             self.showcell()
+            result = "safe"
+        if Cell.on_reveal_callback:
+            Cell.on_reveal_callback(result)
 
         #cancel klick kiri dan kanan kalau sudah terbuka
         self.cell_btn_object.unbind("<Button-1>")
@@ -46,7 +69,8 @@ class Cell:
                 return cell 
 
     def showmine(self):
-        self.cell_btn_object.configure(bg="red")
+        self.isopened=True
+        self.cell_btn_object.configure(bg=setting.COLOR_MINE, text="💣")
 
     @property#dipakai supaya fungsi bisa dipanggil seperti variabel biasa tanpa tanda kurung tetapi nilainya tetap dihitung otomatis saat di panggil
     def surrounded_cell(self):
@@ -76,7 +100,7 @@ class Cell:
         if self.isopened:
             return
         self.isopened=True
-        self.cell_btn_object.configure(text=self.surrounded_cell_mine_length, bg="SystemButtonFace")
+        self.cell_btn_object.configure(text=self.surrounded_cell_mine_length, bg=setting.COLOR_OPENED, fg=setting.NUMBER_COLORS[self.surrounded_cell_mine_length] if self.surrounded_cell_mine_length > 0 else "black")
         self.is_mine_cadidate=False
 
         self.cell_btn_object.unbind("<Button-1>")
@@ -93,12 +117,12 @@ class Cell:
         #print("i am right click")
         if not self.is_mine_cadidate:
             self.cell_btn_object.configure(
-                bg="orange"
+                bg=setting.COLOR_FLAG
             )
             self.is_mine_cadidate=True
         else:#fungsinya untuk 2x right click ke default color
             self.cell_btn_object.configure(
-                bg="SystemButtonFace"#default color di tkinter
+                bg=setting.COLOR_CLOSED 
             )
             self.is_mine_cadidate=False
 
@@ -110,4 +134,3 @@ class Cell:
 
     def __repr__(self):#untuk bisa di baca oleh manusia awalnya dalam bentuk robot misal 000100101010
         return f"cell({self.x},{self.y})"
-    
