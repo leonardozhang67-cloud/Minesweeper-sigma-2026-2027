@@ -32,7 +32,7 @@ class Cell:
             location,
             width=4,
             height=2,
-            bg= color_closed,
+            bg=COLOR_CLOSED,
             font=("arial", 10, "bold")
         )#WARNING BTN 3 BISA JADI 2 BAHKAN 4 SESUAI MOUSE
         btn.bind("<Button-1>", self.leftclick)#untuk menentukan ini left click
