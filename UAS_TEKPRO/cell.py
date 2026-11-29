@@ -32,7 +32,7 @@ class Cell:
             location,
             width=4,
             height=2,
-            bg= setting.color_closed,
+            bg= color_closed,
             font=("arial", 10, "bold")
         )#WARNING BTN 3 BISA JADI 2 BAHKAN 4 SESUAI MOUSE
         btn.bind("<Button-1>", self.leftclick)#untuk menentukan ini left click
@@ -70,7 +70,7 @@ class Cell:
 
     def showmine(self):
         self.isopened=True
-        self.cell_btn_object.configure(bg=setting.COLOR_MINE, text="💣")
+        self.cell_btn_object.configure(bg=COLOR_MINE, text="💣")
 
     @property#dipakai supaya fungsi bisa dipanggil seperti variabel biasa tanpa tanda kurung tetapi nilainya tetap dihitung otomatis saat di panggil
     def surrounded_cell(self):
@@ -100,7 +100,7 @@ class Cell:
         if self.isopened:
             return
         self.isopened=True
-        self.cell_btn_object.configure(text=self.surrounded_cell_mine_length, bg=setting.COLOR_OPENED, fg=setting.NUMBER_COLORS[self.surrounded_cell_mine_length] if self.surrounded_cell_mine_length > 0 else "black")
+        self.cell_btn_object.configure(text=self.surrounded_cell_mine_length, bg=COLOR_OPENED, fg=NUMBER_COLORS[self.surrounded_cell_mine_length] if self.surrounded_cell_mine_length > 0 else "black")
         self.is_mine_cadidate=False
 
         self.cell_btn_object.unbind("<Button-1>")
@@ -117,12 +117,12 @@ class Cell:
         #print("i am right click")
         if not self.is_mine_cadidate:
             self.cell_btn_object.configure(
-                bg=setting.COLOR_FLAG
+                bg=COLOR_FLAG
             )
             self.is_mine_cadidate=True
         else:#fungsinya untuk 2x right click ke default color
             self.cell_btn_object.configure(
-                bg=setting.COLOR_CLOSED 
+                bg=COLOR_CLOSED 
             )
             self.is_mine_cadidate=False
 
