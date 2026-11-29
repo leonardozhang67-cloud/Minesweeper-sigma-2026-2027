@@ -16,6 +16,7 @@ NUMBER_COLORS = {
 class Cell:
     all=[]
     on_reveal_callback = None
+    before_reveal_callback = None
 
     def __init__(self,x,y, is_mine=False):
         self.is_mine = is_mine
@@ -46,13 +47,12 @@ class Cell:
             if Cell.on_reveal_callback:
                 Cell.on_reveal_callback("ignored")
             return
+        if Cell.before_reveal_callback:
+            Cell.before_reveal_callback(self)
         if self.is_mine:
             self.showmine()
             result = "mine"
         else:
-            if self.surrounded_cell_mine_length ==0:
-                for cell_obj in self.surrounded_cell:
-                    cell_obj.showcell()
             self.showcell()
             result = "safe"
         if Cell.on_reveal_callback:
@@ -109,12 +109,15 @@ class Cell:
         #cek kalau tetangga 0 masih ada 0 dan di buka
         if self.surrounded_cell_mine_length == 0:
             for cell_obj in self.surrounded_cell:
-                if not cell_obj.isopened and not cell_obj.is_mine:
+                if (not cell_obj.isopened and not cell_obj.is_mine
+                        and not cell_obj.is_mine_cadidate):
                     cell_obj.showcell()
 
     def rightclick(self,event):
         #print(event)
         #print("i am right click")
+        if self.isopened:
+            return
         if not self.is_mine_cadidate:
             self.cell_btn_object.configure(
                 bg=COLOR_FLAG
