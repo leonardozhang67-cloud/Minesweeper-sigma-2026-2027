@@ -15,7 +15,7 @@ root.geometry(f"{setting.WIDTH}x{setting.HEIGHT}")
 
 root.title("minesweeper")
 
-root.resizable(False,False)
+#root.resizable(False,False)
 
 topframe = Frame(
     root,
