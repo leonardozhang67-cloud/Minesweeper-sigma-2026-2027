@@ -45,7 +45,7 @@ class Cell:
     def leftclick(self, event):
         #print(event)
         #print("i am left click")
-        if self.isopened or self.is_mine_cadidate:
+        if self.isopened or self.is_mine_candidate:
             if Cell.on_reveal_callback:
                 Cell.on_reveal_callback("ignored")
             return
@@ -103,7 +103,7 @@ class Cell:
             return
         self.isopened=True
         self.cell_btn_object.configure(text=self.surrounded_cell_mine_length, bg=COLOR_OPENED, fg=NUMBER_COLORS[self.surrounded_cell_mine_length] if self.surrounded_cell_mine_length > 0 else "black")
-        self.is_mine_cadidate=False
+        self.is_mine_candidate=False
 
         self.cell_btn_object.unbind("<Button-1>")
         self.cell_btn_object.unbind("<Button-3>")#WARNING BTN 3 BISA JADI 2 BAHKAN 4 SESUAI MOUSE
@@ -112,7 +112,7 @@ class Cell:
         if self.surrounded_cell_mine_length == 0:
             for cell_obj in self.surrounded_cell:
                 if (not cell_obj.isopened and not cell_obj.is_mine
-                        and not cell_obj.is_mine_cadidate):
+                        and not cell_obj.is_mine_candidate):
                     cell_obj.showcell()
 
     def rightclick(self,event):
@@ -120,16 +120,16 @@ class Cell:
         #print("i am right click")
         if self.isopened:
             return
-        if not self.is_mine_cadidate:
+        if not self.is_mine_candidate:
             self.cell_btn_object.configure(
                 bg=COLOR_FLAG
             )
-            self.is_mine_cadidate=True
+            self.is_mine_candidate=True
         else:#fungsinya untuk 2x right click ke default color
             self.cell_btn_object.configure(
                 bg=COLOR_CLOSED 
             )
-            self.is_mine_cadidate=False
+            self.is_mine_candidate=False
 
     @staticmethod#buat ga ush ada self tujuannya untuk menaruh fungsi bantu yang masih berkaitan dengan konsep class tsb, tetapi tidak bergantung atau mengubah data.state tertentu
     def randommine():
