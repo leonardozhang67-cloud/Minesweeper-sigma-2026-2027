@@ -23,7 +23,6 @@ class Cell:
     def __init__(self,x,y, is_mine=False):
         self.is_mine = is_mine
         self.is_mine_candidate=False
-        self.btn_object=None
         self.isopened=False
         self.x=x
         self.y=y
