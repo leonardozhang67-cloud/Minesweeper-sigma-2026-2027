@@ -62,7 +62,7 @@ class Cell:
         return None
 
     def showcell(self):
-        if self.isopened or self.is_mine:
+        if self.isopened or self.is_mine: # BASE CASE 1
             return
         self.isopened = True
         count = self.surrounded_cell_mine_length
@@ -72,15 +72,15 @@ class Cell:
             fg=NUMBER_COLORS.get(count, "black"),
             relief="sunken",
         )
-        self.is_mine_candidate = False
+        self.is_mine_candidate = False   
         self._disable_clicks()
 
         # Flood-open empty areas. The game awards points for the player's one
         # direct click; these automatic openings do not create extra turns.
-        if count == 0:
-            for neighbor in self.surrounded_cell:
+        if count == 0: # BASE CASE 2
+            for neighbor in self.surrounded_cell: # kalau angka 0
                 if not neighbor.isopened and not neighbor.is_mine_candidate:
-                    neighbor.showcell()
+                    neighbor.showcell() #RECURSIVE CASE
 
     @property#dipakai supaya fungsi bisa dipanggil seperti variabel biasa tanpa tanda kurung tetapi nilainya tetap dihitung otomatis saat di panggil
     def surrounded_cell(self):
@@ -94,7 +94,7 @@ class Cell:
             ) if cell is not None
         ]
 
-    @property
+    @property  #Encapsulation
     def surrounded_cell_mine_length(self):
         return sum(cell.is_mine for cell in self.surrounded_cell)
 
