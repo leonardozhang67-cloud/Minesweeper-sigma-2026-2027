@@ -51,7 +51,7 @@ class GameFlow:
         self.screen.pack(fill="both", expand=True)
     def start_game(self, player1_name, player2_name, settings):
         self._clear_screen()
-        width = min(1500, max(900, settings.cols * 38 + 100))
+        width = min(1700, max(1000, settings.cols * 38 + 350))
         height = min(1100, max(650, settings.rows * 32 + 130))
         self.root.geometry(f"{width}x{height}")
 
@@ -62,13 +62,16 @@ class GameFlow:
         self.screen.pack(fill="both", expand=True)
 
         self.status = StatusPanel(self.screen, on_menu=self.show_menu)
-        self.status.pack(fill="x")
+        self.status.pack(side="left", fill="y", padx=(0, 8), pady=8)
         self.status.update_status(self.players, self.current_player(), "Game started!")
 
+        divider = tk.Frame(self.screen, width=2, bg="#b7c1cc")
+        divider.pack(side="left", fill="y", pady=12)
+
         board_area = tk.Frame(self.screen, bg="#eeeeee")
-        board_area.pack(expand=True, padx=8, pady=8)
+        board_area.pack(side="left", fill="both", expand=True, padx=8, pady=8)
         self.board = Board(board_area, settings, self.handle_reveal)
-        self.board.pack()
+        self.board.pack(expand=True)
     def current_player(self):
         return self.players[self.current_player_index]
     def handle_reveal(self, result, _cell):

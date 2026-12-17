@@ -23,24 +23,34 @@ class Player:
 # Only displays (Why it inherits tk.Frame)
 class StatusPanel(tk.Frame):
     def __init__(self, parent, on_menu=None):
-        super().__init__(parent, padx=8, pady=4)
-        # Player 1 | Player 2
-        self.score_label = tk.Label(self, font=(FONT, SIZE_BIG, "bold"))
-        self.score_label.pack(side="left", padx=10, pady=6)
-        # Turn: Player 1
-        self.turn_label = tk.Label(self, font=(FONT, SIZE_SMALL))
-        self.turn_label.pack(side="left", padx=10, pady=6)
-        # Player 1 hit mine!
-        self.message_label = tk.Label(self, font=(FONT, SIZE_SMALL), fg="black")
-        self.message_label.pack(side="left", padx=10, pady=6)
-        # Back to menu display
+        super().__init__(parent, padx=10, pady=10, width=230, bg="#eeeeee")
+        self.pack_propagate(False)
+
+        self.score_label = tk.Label(
+            self, font=(FONT, SIZE_BIG, "bold"), width=22,
+            justify="left", anchor="w", bg="#eeeeee"
+        )
+        self.score_label.pack(side="top", fill="x", pady=(4, 16))
+
+        self.turn_label = tk.Label(
+            self, font=(FONT, SIZE_SMALL), width=22,
+            justify="left", anchor="w", bg="#eeeeee"
+        )
+        self.turn_label.pack(side="top", fill="x", pady=(0, 12))
+
+        self.message_label = tk.Label(
+            self, font=(FONT, SIZE_SMALL), fg="black", width=22,
+            justify="left", anchor="nw", wraplength=190, bg="#eeeeee"
+        )
+        self.message_label.pack(side="top", fill="x", pady=(0, 12))
+
         if on_menu is not None:
             tk.Button(self, text="Back to Menu", command=on_menu).pack(
-                side="right", padx=10, pady=6
+                side="bottom", fill="x", padx=2, pady=6
             )
 
     # Displays every reveal and reflects message
     def update_status(self, players, current_player, message):
-        self.score_label.config(text="  |  ".join(p.result() for p in players))
+        self.score_label.config(text="\n".join(p.result() for p in players))
         self.turn_label.config(text=f"Turn: {current_player.name}")
         self.message_label.config(text=message)

@@ -7,11 +7,17 @@ from settings_form import SettingsForm
 class MenuScreen(tk.Frame):
     """Menu untuk mengisi nama pemain dan memilih pengaturan permainan."""
 
-    def __init__(self, master, on_start, on_exit=None):
-        super().__init__(master, padx=24, pady=20)
+    MAX_NAME_LENGTH = 20
+
+    def _init_(self, master, on_start, on_exit=None):
+        super()._init_(master, padx=24, pady=20)
 
         self.on_start = on_start
         self.on_exit = on_exit
+
+        # Register the validation function so Tkinter can call it on every
+        # keystroke typed into the name fields.
+        vcmd = (self.register(self._validate_name_length), "%P")
 
         tk.Label(
             self,
@@ -30,14 +36,25 @@ class MenuScreen(tk.Frame):
         tk.Label(name_frame, text="Pemain 1:").grid(
             row=0, column=0, sticky="w", pady=4
         )
-        self.player1_entry = tk.Entry(name_frame, width=24)
+        self.player1_entry = tk.Entry(
+            name_frame, width=24, validate="key", validatecommand=vcmd
+        )
         self.player1_entry.grid(row=0, column=1, padx=8, pady=4)
 
         tk.Label(name_frame, text="Pemain 2:").grid(
             row=1, column=0, sticky="w", pady=4
         )
-        self.player2_entry = tk.Entry(name_frame, width=24)
+        self.player2_entry = tk.Entry(
+            name_frame, width=24, validate="key", validatecommand=vcmd
+        )
         self.player2_entry.grid(row=1, column=1, padx=8, pady=4)
+
+        tk.Label(
+            name_frame,
+            text=f"(maks {self.MAX_NAME_LENGTH} karakter)",
+            font=("Arial", 8),
+            fg="gray"
+        ).grid(row=2, column=0, columnspan=2, sticky="w")
 
         self.settings_form = SettingsForm(self)
         self.settings_form.pack(fill="x", pady=8)
@@ -59,6 +76,10 @@ class MenuScreen(tk.Frame):
                 width=20,
                 command=on_exit
             ).pack()
+
+    def _validate_name_length(self, proposed_text):
+        """Reject keystrokes that would push the name past the limit."""
+        return len(proposed_text) <= self.MAX_NAME_LENGTH
 
     def _start_game(self):
         try:
