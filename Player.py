@@ -51,6 +51,6 @@ class StatusPanel(tk.Frame):
 
     # Displays every reveal and reflects message
     def update_status(self, players, current_player, message):
-        self.score_label.config(text="\n".join(p.result() for p in players))
+        self.score_label.config(text="\n\n".join(p.result() for p in players))
         self.turn_label.config(text=f"Turn: {current_player.name}")
         self.message_label.config(text=message)
